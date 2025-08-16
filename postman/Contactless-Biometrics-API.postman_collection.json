@@ -1,0 +1,198 @@
+{
+  "info": {
+    "name": "Contactless Biometrics API",
+    "_postman_id": "f0b4f2f3-1111-2222-3333-444455556666",
+    "description": "Sample Postman collection for Contactless Biometrics Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/users",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Alice\", \"email\": \"alice@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/sessions",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "sessions"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"<REPLACE_UUID>\", \"deviceId\": \"device-001\"}"
+        }
+      }
+    },
+    {
+      "name": "Get Session",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/sessions/{{sessionId}}",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "sessions",
+            "{{sessionId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Capture",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/captures",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "captures"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sessionId\": \"<REPLACE_SESSION_UUID>\", \"fingerPosition\": \"RIGHT_INDEX\", \"blurScore\": 0.1, \"brightnessLevel\": \"PERFECT\", \"focusLocked\": true, \"livenessDetected\": true, \"imageUrl\": \"https://example.com/fp1.png\", \"capturedAt\": \"2025-01-01T10:00:00Z\"}"
+        }
+      }
+    },
+    {
+      "name": "Get Capture",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/captures/{{captureId}}",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "captures",
+            "{{captureId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Captures by Session",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/captures/session/{{sessionId}}",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "captures",
+            "session",
+            "{{sessionId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Captures by User",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/captures/user/{{userId}}",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "captures",
+            "user",
+            "{{userId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Session Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "super-secret-key"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/reports/session/{{sessionId}}",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "reports",
+            "session",
+            "{{sessionId}}"
+          ]
+        }
+      }
+    }
+  ]
+}
